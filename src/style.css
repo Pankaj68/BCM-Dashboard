@@ -49,3 +49,10 @@
   .partnership-logo { width: 142px; max-width: none; }
   .brand-title { display: none; }
 }
+.university-label { display: block; margin-top: 6px; color: #e8f1fb; font-size: 12px; font-weight: 650; line-height: 1.35; }
+@media (max-width: 760px) {
+  aside .brand { align-items: center; }
+  .brand-title { display: block; width: 150px; }
+  .brand-title b, .brand-title small { display: none; }
+  .university-label { margin: 0; font-size: 12px; }
+}
