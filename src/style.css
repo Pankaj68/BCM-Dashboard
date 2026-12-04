@@ -56,3 +56,13 @@
   .brand-title b, .brand-title small { display: none; }
   .university-label { margin: 0; font-size: 12px; }
 }
+.partnership-lockup { width: 100%; max-width: 190px; display: grid; gap: 4px; background: #fff; border-radius: 8px; overflow: hidden; }
+.logo-mbcie, .logo-soit { display: block; background-image: url('/partnership-logo.png'); background-repeat: no-repeat; background-color: #fff; }
+.logo-mbcie { height: 110px; background-size: 278% auto; background-position: left center; }
+.logo-soit { height: 58px; background-size: 198% auto; background-position: right center; }
+@media (max-width: 760px) {
+  .partnership-lockup { width: 116px; flex: 0 0 116px; gap: 1px; }
+  .logo-mbcie { height: 67px; }
+  .logo-soit { height: 36px; }
+  .brand-title { display: none; }
+}
