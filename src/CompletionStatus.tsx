@@ -35,9 +35,9 @@ export function CompletionStatus({ rows, loaded }: { rows: TrainingRow[]; loaded
     <div className="panelhead"><div><span className="eyebrow">SCHOOL TRAINING</span><h2>Training completion status</h2>
       <p>Completion is reported by management; it is not calculated from individual training records.</p></div></div>
     <div className="table"><table><thead><tr><th>SCHOOL</th><th>TRAINING</th><th>STATUS</th><th>TRAINER</th><th>CLASSES / SECTIONS</th></tr></thead><tbody>
-      {trainingStatuses.map(entry => <tr key={`${entry.school}:${entry.training}:${entry.trainer}`}><td><b>{entry.school}</b></td><td>{entry.training}</td>
+      {trainingStatuses.map(entry => { const classes = classesFor(entry.school, entry.trainer); return <tr key={`${entry.school}:${entry.training}:${entry.trainer}`}><td><b>{entry.school}</b></td><td>{entry.training}</td>
         <td><span className={entry.status === 'Completed' ? 'status-complete' : 'tag'}>{entry.status}</span></td><td>{entry.trainer}</td>
-        <td>{loaded ? classesFor(entry.school, entry.trainer).join(', ') || 'Not available' : 'Loading…'}</td></tr>)}
+        <td>{!loaded ? 'Loading…' : classes.length ? <details className="class-dropdown"><summary aria-label={`Show classes for ${entry.trainer}`}>{classes.length} classes / sections</summary><ul>{classes.map(item => <li key={item}>{item}</li>)}</ul></details> : 'Not available'}</td></tr>})}
     </tbody></table></div>
     <p>Classes are taken from recorded topic entries for that trainer and school. The sheet does not verify completion for each individual class or identify the program for every topic.</p>
   </section>;
